@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Typography — single product typeface.
+     Real Calibri first (viewers who have it: Windows/Office), then the self-hosted,
+     metric-identical Carlito clone, then graceful system fallbacks. */
+  --font-body:    "Calibri", "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-heading: "Calibri", "Carlito", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Brand Colors — single disciplined deep-blue system (matches Agentix logo).
+     `primary` is the deep navy used for filled actions/active states;
+     `accent` is the brighter brand blue for hovers, links, and emphasis. */
+  --color-primary: #1E3A8A;
+  --color-primary-light: #2563EB;
+  --color-primary-dark: #172E6E;
+  --color-primary-soft: rgba(30, 58, 138, 0.06);
+  --color-accent: #2563EB;
+  --color-accent-soft: rgba(37, 99, 235, 0.08);
+  /* Clinical-green — the disciplined SECONDARY accent (reference image #1).
+     Used only for positive/health/"stable" signals: upward deltas, healthy vitals,
+     one accent in AI/insight panels. Never a competing brand driver; blue stays dominant.
+     Kept distinct from the semantic `--color-success` so the two never collide. */
+  --color-brand-green: #0E9F6E;
+  --color-brand-green-strong: #0B8A5F;
+  --color-brand-green-soft: rgba(14, 159, 110, 0.08);
+  --color-brand-green-border: rgba(14, 159, 110, 0.18);
+  /* Legacy aliases kept so older inline references stay coherent (now blue). */
+  --color-secondary: #2563EB;
+  --color-secondary-light: #3B82F6;
+
+  /* Gradients — restrained, single-hue only (no rainbow blends) */
+  --gradient-primary: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  --gradient-sidebar: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
+  --gradient-hero: linear-gradient(155deg, #0B1220 0%, #16244A 55%, #0B1220 100%);
+  --gradient-card-hover: linear-gradient(135deg, rgba(30,58,138,0.03) 0%, rgba(37,99,235,0.03) 100%);
+
+  /* Surfaces — airy, cool off-white background, crisp white cards */
+  --color-background: #F4F7FB;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FBFCFE;
+  --color-surface-sunken: #F1F5F9;
+
+  /* Text — calmer, higher-contrast neutral slate ramp */
+  --color-foreground: #101828;
+  --color-foreground-muted: #475467;
+  --color-foreground-lighter: #667085;
+  --color-foreground-placeholder: #98A2B3;
+
+  /* Borders — hairlines are the primary separator in the new minimal language */
+  --color-border: #EAECF2;
+  --color-border-light: #F2F4F8;
+  --color-border-hover: #D0D5DD;
+  --color-border-focus: #2563EB;
+
+  /* Status */
+  --color-success: #16A34A;
+  --color-success-light: #22C55E;
+  --color-success-bg: #F0FDF4;
+  --color-warning: #D97706;
+  --color-warning-light: #F59E0B;
+  --color-warning-bg: #FFFBEB;
+  --color-danger: #DC2626;
+  --color-danger-light: #EF4444;
+  --color-danger-bg: #FEF2F2;
+  --color-info: #0284C7;
+  --color-info-bg: #F0F9FF;
+
+  /* Minimal Shadow System — soft, low-spread depth that pairs with hairline borders.
+     The new language leans on borders first, shadow second (enterprise-clean). */
+  --shadow-xs:         0 1px 2px rgba(16,24,40,0.04);
+  --shadow-sm:         0 1px 2px rgba(16,24,40,0.05);
+  --shadow-md:         0 2px 6px rgba(16,24,40,0.06), 0 1px 2px rgba(16,24,40,0.04);
+  --shadow-lg:         0 8px 20px rgba(16,24,40,0.07), 0 2px 6px rgba(16,24,40,0.04);
+  --shadow-xl:         0 16px 36px rgba(16,24,40,0.09), 0 4px 12px rgba(16,24,40,0.05);
+  --shadow-2xl:        0 28px 56px rgba(16,24,40,0.12), 0 10px 20px rgba(16,24,40,0.06);
+  --shadow-card:       0 1px 2px rgba(16,24,40,0.04);
+  --shadow-card-hover: 0 6px 18px rgba(16,24,40,0.08), 0 2px 6px rgba(16,24,40,0.04);
+  --shadow-elevated:   0 8px 24px rgba(30,58,138,0.08), 0 1px 3px rgba(16,24,40,0.05);
+  --shadow-glow:       0 0 0 4px rgba(37, 99, 235, 0.12);
+  --shadow-glow-sm:    0 0 0 3px rgba(37, 99, 235, 0.10);
+  --shadow-sidebar:    1px 0 0 rgba(16,24,40,0.06);
+  --shadow-header:     0 1px 0 rgba(16,24,40,0.06);
+  --shadow-modal:      0 24px 56px rgba(16,24,40,0.18), 0 6px 16px rgba(16,24,40,0.08);
+  --shadow-dropdown:   0 8px 24px rgba(16,24,40,0.10), 0 1px 3px rgba(16,24,40,0.06);
+
+  /* Z-index scale */
+  --z-dropdown: 30;
+  --z-tooltip:  40;
+  --z-modal:    50;
+  --z-toast:    60;
+  --z-overlay:  70;
+
+  /* Animation */
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --duration-normal:  220ms;
+  --duration-slow:    350ms;
+  --duration-slower:  500ms;
+  --ease-spring:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:     cubic-bezier(0.0, 0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography scale */
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs:  0.75rem;
+  --font-size-sm:  0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg:  1.125rem;
+  --font-size-xl:  1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  /* Border Radius */
+  --radius-sm:  0.375rem;
+  --radius-md:  0.5rem;
+  --radius-lg:  0.75rem;
+  --radius-xl:  1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Fonts */
+  --font-sans: var(--font-body);
+  --font-heading-stack: var(--font-heading);
+
+  /* Keyframe names */
+  --animate-fade-in:    fadeIn 0.25s var(--ease-out) forwards;
+  --animate-slide-up:   slideUp 0.35s var(--ease-spring) forwards;
+  --animate-scale-in:   scaleIn 0.2s var(--ease-spring) forwards;
+  --animate-shimmer:    shimmer 1.6s infinite linear;
+}
+
+/* ── Keyframes ─────────────────────────────────────────── */
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.96) } to { opacity: 1; transform: scale(1) } }
+@keyframes shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+@keyframes dot-pulse { 0%, 100% { opacity: 1 } 50% { opacity: 0.4 } }
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8 }
+  70% { transform: scale(1.3); opacity: 0 }
+  100% { transform: scale(1.3); opacity: 0 }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) }
+  50% { transform: translateY(-8px) }
+}
+
+/* ── Base Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background-color: var(--color-background);
+  color: var(--color-foreground-muted);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading-stack);
+  color: var(--color-foreground);
+  /* Calibri/Carlito ship 400 + 700 only — headings use the bold master.
+     Its humanist, slightly-wider metrics want looser tracking than Figtree did. */
+  font-weight: 700;
+  letter-spacing: -0.011em;
+  line-height: 1.22;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D9E0; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── Skip Link ──────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: top 0.15s;
+}
+.skip-link:focus { top: 0; }
+
+/* ── Focus States ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── HMS Card System (shadow-based, no heavy borders) ────── */
+
+/* Base card — hairline border first, soft shadow second (enterprise-minimal) */
+.hms-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--duration-normal) var(--ease-spring),
+              border-color var(--duration-normal) var(--ease-spring),
+              transform var(--duration-normal) var(--ease-spring);
+}
+
+/* Raised card — more prominent elevation */
+.hms-card-raised {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+}
+
+/* Interactive card — lifts on hover */
+.hms-card-interactive {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: box-shadow var(--duration-normal) var(--ease-spring),
+              border-color var(--duration-normal) var(--ease-spring),
+              transform var(--duration-normal) var(--ease-spring);
+}
+.hms-card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+}
+
+/* Elevated card — soft blue-tinted depth */
+.hms-card-elevated {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid rgba(30, 58, 138, 0.08);
+}
+
+/* Glass card — frosted glass effect */
+.hms-card-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Dark glass — for hero sections */
+.hms-card-dark-glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Stat card — hairline border + restrained hover lift */
+.hms-stat-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  transition: box-shadow var(--duration-normal) var(--ease-spring),
+              border-color var(--duration-normal) var(--ease-spring);
+}
+.hms-stat-card:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-hover); }
+
+/* ── Gradient Utilities ──────────────────────────────────── */
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+.gradient-hero {
+  background: var(--gradient-hero);
+}
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-surface {
+  background: var(--gradient-surface);
+}
+
+/* ── Shimmer Loader ─────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #F1F5F9 0%, #E8EDF2 50%, #F1F5F9 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* ── Status Indicators ──────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.online  { background: var(--color-success); box-shadow: 0 0 0 2px var(--color-success-bg); }
+.status-dot.busy    { background: var(--color-warning); box-shadow: 0 0 0 2px var(--color-warning-bg); }
+.status-dot.offline { background: #94A3B8; }
+.status-dot.pulse   { animation: dot-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+.live-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--color-success);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ── AI Panel Styles — neutral blue/slate (no purple) ───── */
+.ai-glow {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08), 0 2px 8px rgba(16,24,40,0.05);
+}
+.ai-card {
+  background: linear-gradient(135deg, #F5F8FF 0%, #F8FAFD 100%);
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.ai-badge {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ── Queue / Kiosk Board ────────────────────────────────── */
+.queue-token-now {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  box-shadow: 0 12px 32px rgba(30,58,138,0.28), 0 2px 8px rgba(30,58,138,0.18);
+  border-radius: var(--radius-2xl);
+}
+
+/* ── Float Animation ────────────────────────────────────── */
+.float { animation: float 4s ease-in-out infinite; }
+.float-delay-1 { animation-delay: 0.5s; }
+.float-delay-2 { animation-delay: 1s; }
+.float-delay-3 { animation-delay: 1.5s; }
+
+/* ── Reduced Motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Select / dropdown ───────────────────────────────────────
+   Single source of truth for native <select> styling. The native
+   OS arrow is suppressed (appearance:none) and replaced with a
+   crisp chevron drawn as a right-anchored background image, so it
+   can never crowd the right edge regardless of the element width.
+   The Select component (src/components/ui/Select.tsx) pairs this
+   with an enforced right padding (pr-9) that reserves room for it. */
+.ui-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='16'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23667085'%20stroke-width='2.25'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpolyline%20points='6%209%2012%2015%2018%209'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1rem 1rem;
+  print-color-adjust: exact;
+}
+.ui-select::-ms-expand { display: none; }
+
+/* ── Intake kiosk inputs ─────────────────────────────────────
+   These inputs are full-bleed inside cards, so the global
+   offset focus-visible outline would overflow the card. We
+   suppress it (the parent card shows a contained inset ring)
+   and remove number-input spinners. */
+.intake-input:focus,
+.intake-input:focus-visible { outline: none; }
+.intake-input::-webkit-outer-spin-button,
+.intake-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.intake-input[type="number"] { -moz-appearance: textfield; }
