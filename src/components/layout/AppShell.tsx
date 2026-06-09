@@ -252,12 +252,14 @@ const navByRole: Record<Role, NavItem[]> = {
     { href: '/housekeeping/dashboard', label: 'Cleaning Queue', icon: Trash2 },
   ],
   quality: [
-    { href: '/quality/dashboard',     label: 'QI Dashboard',   icon: ShieldCheck },
-    { href: '/quality/incidents',     label: 'Incidents',      icon: Activity },
-    { href: '/quality/nabh',          label: 'NABH Cockpit',   icon: ShieldCheck },
-    { href: '/feedback/dashboard',    label: 'Feedback',       icon: Star },
-    { href: '/feedback/responses',    label: 'Responses',      icon: List },
-    { href: '/feedback/ai-insights',  label: 'AI Insights',    icon: Sparkles },
+    { href: '/quality/dashboard',  label: 'QI Dashboard', icon: ShieldCheck },
+    { href: '/quality/incidents',  label: 'Incidents',    icon: Activity },
+    { href: '/quality/nabh',       label: 'NABH Cockpit', icon: ShieldCheck },
+  ],
+  feedback_analyst: [
+    { href: '/feedback/dashboard',   label: 'Dashboard',   icon: Star },
+    { href: '/feedback/responses',   label: 'Responses',   icon: List },
+    { href: '/feedback/ai-insights', label: 'AI Insights', icon: Sparkles },
   ],
   blood_bank: [
     { href: '/bloodbank/dashboard',  label: 'BB Dashboard',         icon: Droplets },
@@ -318,6 +320,7 @@ const ROLE_LABELS: Record<Role, string> = {
   cssd: 'CSSD',                   dietary: 'Dietary Services',   bmw: 'Bio-Medical Waste',
   mortuary: 'Mortuary',           ambulance: 'Ambulance Svc.',   audit_officer: 'Audit & Compliance',
   hr: 'HR Portal',                vendor_manager: 'Vendor Mgmt',
+  feedback_analyst: 'Patient Feedback',
 }
 
 const BRAND = {

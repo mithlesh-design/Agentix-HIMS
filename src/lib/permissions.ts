@@ -150,8 +150,9 @@ export const PERMISSIONS_MATRIX: Record<Role, ReadonlySet<Action>> = {
   bmw:           SUPPORT_PERMS,
   mortuary:      SUPPORT_PERMS,
   ambulance:       SUPPORT_PERMS,
-  vendor_manager:  SUPPORT_PERMS,
-  patient:         PATIENT_PERMS,
+  vendor_manager:   SUPPORT_PERMS,
+  feedback_analyst: QUALITY_PERMS,
+  patient:          PATIENT_PERMS,
 }
 
 /**

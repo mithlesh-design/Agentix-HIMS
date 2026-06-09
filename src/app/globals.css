@@ -151,6 +151,11 @@
 /* ── Base Reset ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* height of sticky nav (h-16) */
+}
+
 html, body {
   height: 100%;
   background-color: var(--color-background);

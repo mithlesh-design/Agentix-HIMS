@@ -41,7 +41,8 @@ const DEMO_USERS: Record<Role, User> = {
   // Management
   admin:        { id: 'ADM-01',   name: 'Rajesh Kulkarni',       role: 'admin' },
   hr:           { id: 'HR-2001',  name: 'Anita Rao',             role: 'hr',           department: 'Human Resources' },
-  quality:      { id: 'QA-1101',  name: 'Dr. Lalitha Iyer',      role: 'quality',      department: 'Quality & Compliance' },
+  quality:           { id: 'QA-1101',  name: 'Dr. Lalitha Iyer', role: 'quality',           department: 'Quality & Compliance' },
+  feedback_analyst:  { id: 'FA-3001',  name: 'Preethi Menon',    role: 'feedback_analyst',  department: 'Patient Experience' },
   housekeeping: { id: 'HK-1001',  name: 'Ramesh Kumar',          role: 'housekeeping', department: 'Housekeeping' },
   inventory:    { id: 'INV-550',  name: 'Vikram Singh',          role: 'inventory',    department: 'Procurement' },
   vendor_manager: { id: 'VM-2001', name: 'Arun Kapoor',           role: 'vendor_manager', department: 'Procurement & Vendor Management' },

@@ -15,7 +15,7 @@ export function LandingHero() {
   const imaging = useCountUp(s.imagingStudies, s.mounted)
 
   return (
-    <section className="relative overflow-hidden">
+    <section id="home" className="relative overflow-hidden scroll-mt-16">
       {/* soft light glow / grid backdrop */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(37,99,235,0.10), transparent)" }} />

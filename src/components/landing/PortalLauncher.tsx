@@ -7,7 +7,7 @@ import {
   Activity, Stethoscope, Users, Shield, QrCode, FlaskConical, Pill,
   ArrowRight, LayoutDashboard, Ambulance, Microscope, ScanLine, FileText,
   Package, ClipboardList, Droplets, Utensils, Trash2, Truck, ShieldCheck,
-  BedDouble, CreditCard, Scissors, Heart,
+  BedDouble, CreditCard, Scissors, Heart, ShoppingCart, MessageSquarePlus,
 } from "lucide-react"
 import { useAuthStore, type Role } from "@/store/useAuthStore"
 import { cn } from "@/lib/utils"
@@ -34,11 +34,13 @@ const allRoleGroups: { id: string; label: string; roles: RoleCard[] }[] = [
     { role: "insurance", label: "Insurance / TPA", desc: "Claims, pre-auth, AI approval scoring",  icon: FileText,   href: "/insurance/dashboard" },
   ] },
   { id: "management", label: "Management", roles: [
-    { role: "admin",        label: "Admin",        desc: "Analytics, staff, operations overview", icon: Shield,       href: "/admin/dashboard" },
-    { role: "hr",           label: "HR / HRMS",    desc: "Employees, leave, attendance, hiring, appraisals", icon: Users, href: "/hr/dashboard" },
-    { role: "quality",      label: "Quality",      desc: "NABH compliance, audits, incidents",    icon: Heart,        href: "/quality/dashboard" },
-    { role: "housekeeping", label: "Housekeeping", desc: "Ward cleanliness, bed turnover tasks",  icon: Package,      href: "/housekeeping/dashboard" },
-    { role: "inventory",    label: "Inventory",    desc: "Assets, stock levels, procurement",     icon: FlaskConical, href: "/inventory/dashboard" },
+    { role: "admin",           label: "Admin",            desc: "Analytics, staff, operations overview",            icon: Shield,       href: "/admin/dashboard" },
+    { role: "hr",              label: "HR / HRMS",        desc: "Employees, leave, attendance, hiring, appraisals", icon: Users,        href: "/hr/dashboard" },
+    { role: "quality",         label: "Quality",          desc: "NABH compliance, audits, incidents",               icon: Heart,        href: "/quality/dashboard" },
+    { role: "vendor_manager",  label: "Vendor Management",    desc: "Vendors, contracts, POs, payments, AI insights",            icon: ShoppingCart,      href: "/vendor-manager/dashboard" },
+    { role: "feedback_analyst", label: "Patient Feedback",     desc: "Satisfaction analytics, AI insights, response dashboard",   icon: MessageSquarePlus, href: "/feedback/dashboard" },
+    { role: "housekeeping",    label: "Housekeeping",     desc: "Ward cleanliness, bed turnover tasks",             icon: Package,      href: "/housekeeping/dashboard" },
+    { role: "inventory",       label: "Inventory",        desc: "Assets, stock levels, procurement",                icon: FlaskConical, href: "/inventory/dashboard" },
   ] },
   { id: "support", label: "Support Services", roles: [
     { role: "blood_bank",    label: "Blood Bank",         desc: "Inventory, cross-match, AI demand forecast",   icon: Droplets,    href: "/bloodbank/dashboard" },
@@ -60,12 +62,12 @@ const BRAND_SOFT = "rgba(30,58,138,0.08)"
 export function PortalLauncher() {
   const { setRole } = useAuthStore()
   const router = useRouter()
-  const [selectedRole, setSelectedRole] = React.useState<Role | null>(null)
-  const [loadingRole, setLoadingRole] = React.useState<Role | null>(null)
+  const [selectedHref, setSelectedHref] = React.useState<string | null>(null)
+  const [loadingHref, setLoadingHref]   = React.useState<string | null>(null)
   const [activeTab, setActiveTab] = React.useState("clinical")
 
   const handleLogin = (role: Role, href: string) => {
-    setSelectedRole(role); setLoadingRole(role); setRole(role); router.push(href)
+    setSelectedHref(href); setLoadingHref(href); setRole(role); router.push(href)
   }
   const activeGroup = allRoleGroups.find(g => g.id === activeTab) ?? allRoleGroups[0]
   const totalRoles = allRoleGroups.reduce((n, g) => n + g.roles.length, 0)
@@ -106,13 +108,14 @@ export function PortalLauncher() {
             initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {activeGroup.roles.map(({ role, label, desc, icon: Icon, href }) => {
-              const isSelected = selectedRole === role
-              const isLoading = loadingRole === role
+              const isSelected = selectedHref === href
+              const isLoading  = loadingHref  === href
               return (
-                <button key={role} onClick={() => handleLogin(role, href)} disabled={!!loadingRole}
+                <button key={href} onClick={() => handleLogin(role, href)} disabled={!!loadingHref}
                   className={cn("group flex items-start gap-3 p-4 rounded-2xl text-left cursor-pointer w-full bg-white border transition-all duration-200",
                     isSelected ? "border-[#1E3A8A] shadow-[0_0_0_1px_#1E3A8A,0_8px_24px_rgba(30,58,138,0.12)]"
-                      : "border-[#EAECF2] hover:border-[#D0D5DD] hover:shadow-[0_6px_18px_rgba(16,24,40,0.08)] hover:-translate-y-0.5")}>
+                      : "border-[#EAECF2] hover:border-[#D0D5DD] hover:shadow-[0_6px_18px_rgba(16,24,40,0.08)] hover:-translate-y-0.5",
+                    loadingHref && !isLoading ? "opacity-60" : "")}>
                   <div className="h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: BRAND_SOFT, color: BRAND_COLOR }}>
                     {isLoading ? (
                       <svg className="animate-spin h-5 w-5" style={{ color: BRAND_COLOR }} fill="none" viewBox="0 0 24 24">

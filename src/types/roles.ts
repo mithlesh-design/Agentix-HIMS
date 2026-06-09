@@ -19,6 +19,7 @@ export const ALL_ROLES = [
   'admin',
   'hr',
   'quality',
+  'feedback_analyst',
   'housekeeping',
   'inventory',
   'vendor_manager',
